@@ -1,0 +1,678 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPhone · Magasin de téléphones</title>
+  <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f4f6fa;
+      color: #1e1e2f;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ----- HEADER ----- */
+    .header {
+      background: linear-gradient(145deg, #0b0c1a, #1a1d2e);
+      color: #fff;
+      padding: 20px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+    .logo i {
+      color: #f0b429;
+      margin-right: 10px;
+    }
+    .logo span {
+      color: #f0b429;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 30px;
+      font-size: 1.1rem;
+      align-items: center;
+    }
+    .nav-icons a {
+      color: #ddd;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .nav-icons a:hover {
+      color: #f0b429;
+      transform: translateY(-2px);
+    }
+
+    /* ----- HERO / PRÉSENTATION ----- */
+    .hero {
+      background: linear-gradient(135deg, #eef2f7, #d9e0eb);
+      border-radius: 40px;
+      padding: 50px 40px;
+      margin: 30px 0 40px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #0b0c1a;
+    }
+    .hero-text h1 i {
+      color: #f0b429;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #2d3250;
+      margin: 20px 0 10px;
+      max-width: 500px;
+    }
+    .hero-badge {
+      background: #0b0c1a;
+      color: #f0b429;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .hero-img {
+      flex: 1 1 200px;
+      text-align: center;
+      font-size: 7rem;
+      color: #1a1d2e;
+      opacity: 0.8;
+    }
+
+    /* ----- CATÉGORIES (FILTRES) ----- */
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 12px;
+      margin: 30px 0 40px;
+    }
+
+    .cat-btn {
+      background: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1a1d2e;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.04);
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid transparent;
+    }
+    .cat-btn i {
+      font-size: 1.2rem;
+    }
+    .cat-btn:hover {
+      background: #eaeef5;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.06);
+    }
+    .cat-btn.active {
+      background: #0b0c1a;
+      color: #f0b429;
+      border-color: #f0b429;
+      box-shadow: 0 8px 18px rgba(240, 180, 41, 0.25);
+    }
+
+    /* ----- GRILLE PRODUITS ----- */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+      margin: 20px 0 50px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 22px 16px 20px;
+      text-align: center;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+      border: 1px solid #f0f2f7;
+      backdrop-filter: blur(2px);
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+      border-color: #d0d7e6;
+    }
+
+    .product-icon {
+      font-size: 3.6rem;
+      color: #2d3250;
+      margin-bottom: 8px;
+    }
+    .product-card h3 {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 8px 0 4px;
+      letter-spacing: -0.3px;
+    }
+    .product-card .model {
+      font-size: 0.9rem;
+      color: #5a6080;
+      font-weight: 500;
+    }
+    .product-card .price {
+      background: #f0b42915;
+      color: #0b0c1a;
+      font-weight: 700;
+      font-size: 1.5rem;
+      padding: 6px 0;
+      margin: 14px 0 10px;
+      border-radius: 60px;
+      border: 1px solid #f0b42930;
+    }
+    .product-card .btn-detail {
+      background: transparent;
+      border: 2px solid #0b0c1a;
+      color: #0b0c1a;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .product-card .btn-detail:hover {
+      background: #0b0c1a;
+      color: #fff;
+    }
+
+    /* Message "aucun produit" */
+    .no-product {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      background: #f0f4fc;
+      border-radius: 60px;
+      font-size: 1.3rem;
+      color: #3a405b;
+    }
+
+    /* ----- PAGE DE CONNEXION (OVERLAY) ----- */
+    .login-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .login-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .login-container {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 50px 40px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      position: relative;
+      animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .login-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 1.8rem;
+      color: #888;
+      cursor: pointer;
+      transition: 0.3s;
+      background: none;
+      border: none;
+    }
+    .login-close:hover {
+      color: #1a1d2e;
+      transform: rotate(90deg);
+    }
+
+    .login-container h2 {
+      font-size: 2rem;
+      color: #0b0c1a;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .login-container h2 i {
+      color: #f0b429;
+      margin-right: 10px;
+    }
+    .login-subtitle {
+      text-align: center;
+      color: #6b7088;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #1a1d2e;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-group label i {
+      color: #f0b429;
+      width: 20px;
+    }
+
+    .form-group input {
+      padding: 14px 16px;
+      border: 2px solid #e4e8f0;
+      border-radius: 16px;
+      font-size: 1rem;
+      transition: 0.3s;
+      background: #f8faff;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #f0b429;
+      box-shadow: 0 0 0 4px rgba(240, 180, 41, 0.15);
+    }
+
+    .login-btn {
+      background: #0b0c1a;
+      color: #fff;
+      padding: 16px;
+      border: none;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .login-btn:hover {
+      background: #f0b429;
+      color: #0b0c1a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(240, 180, 41, 0.3);
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #6b7088;
+      font-size: 0.85rem;
+    }
+    .login-footer a {
+      color: #f0b429;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      background: #0b0c1a;
+      color: #b0b5cf;
+      padding: 30px 0;
+      margin-top: 30px;
+      border-radius: 40px 40px 0 0;
+      text-align: center;
+    }
+    .footer i {
+      color: #f0b429;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 700px) {
+      .header-content {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+      }
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-img {
+        font-size: 4.5rem;
+      }
+      .cat-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 18px;
+      }
+      .login-container {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo" onclick="window.location.reload()">
+        <i class="fas fa-phone-alt"></i>Auto<span>Phone</span>
+      </div>
+      <div class="nav-icons">
+        <a href="#"><i class="fas fa-store"></i> Magasin</a>
+        <a href="#"><i class="fas fa-tag"></i> Promos</a>
+        <a href="#" id="loginBtn"><i class="fas fa-user-circle"></i> Compte</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERLAY DE CONNEXION -->
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-container">
+      <button class="login-close" id="loginClose">&times;</button>
+      <h2><i class="fas fa-user-circle"></i> Connexion</h2>
+      <p class="login-subtitle">Accédez à votre espace AutoPhone</p>
+      
+      <form class="login-form" id="loginForm">
+        <div class="form-group">
+          <label><i class="fas fa-phone"></i> Numéro de téléphone</label>
+          <input type="tel" id="phoneInput" placeholder="06 12 34 56 78" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Mot de passe</label>
+          <input type="password" id="passwordInput" placeholder="Votre mot de passe" required>
+        </div>
+        <button type="submit" class="login-btn">
+          <i class="fas fa-sign-in-alt"></i> Se connecter
+        </button>
+        <div class="login-footer">
+          Pas encore de compte ? <a href="#">Créer un compte</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- PRÉSENTATION PROFESSIONNELLE -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1><i class="fas fa-mobile-alt"></i> AutoPhone</h1>
+        <p>L'excellence mobile à portée de main. Découvrez notre sélection premium des dernières gammes.</p>
+        <span class="hero-badge"><i class="fas fa-star"></i> +5000 clients satisfaits</span>
+      </div>
+      <div class="hero-img">
+        <i class="fas fa-phone-square-alt"></i>
+      </div>
+    </section>
+
+    <!-- CATÉGORIES (filtres) -->
+    <div class="categories" id="categoryFilter">
+      <button class="cat-btn active" data-cat="all"><i class="fas fa-th-list"></i> Tous</button>
+      <button class="cat-btn" data-cat="iphone"><i class="fab fa-apple"></i> iPhone</button>
+      <button class="cat-btn" data-cat="oppo"><i class="fas fa-mobile-alt"></i> Oppo</button>
+      <button class="cat-btn" data-cat="samsung"><i class="fab fa-android"></i> Samsung</button>
+      <button class="cat-btn" data-cat="infinix"><i class="fas fa-bolt"></i> Infinix</button>
+      <button class="cat-btn" data-cat="honor"><i class="fas fa-crown"></i> Honor</button>
+    </div>
+
+    <!-- GRILLE PRODUITS -->
+    <div class="product-grid" id="productGrid">
+      <!-- les cartes sont injectées par JavaScript -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><i class="fas fa-phone-alt"></i> AutoPhone · Magasin de téléphones  ·  <i class="fas fa-map-pin"></i> Paris · 01 23 45 67 89</p>
+      <p style="margin-top: 8px; font-size: 0.9rem;">© 2026 AutoPhone — Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ----- BASE DE DONNÉES PRODUITS (iPhone, Oppo, Samsung, Infinix, Honor) -----
+      const products = [
+        // iPhone
+        { id: 1, name: 'iPhone 11', category: 'iphone', price: '499 €', icon: 'fa-apple' },
+        { id: 2, name: 'iPhone 12', category: 'iphone', price: '649 €', icon: 'fa-apple' },
+        { id: 3, name: 'iPhone 13', category: 'iphone', price: '799 €', icon: 'fa-apple' },
+        { id: 4, name: 'iPhone 14', category: 'iphone', price: '949 €', icon: 'fa-apple' },
+        { id: 5, name: 'iPhone 15', category: 'iphone', price: '1099 €', icon: 'fa-apple' },
+        // Oppo
+        { id: 6, name: 'Oppo Find X5', category: 'oppo', price: '599 €', icon: 'fa-mobile-alt' },
+        { id: 7, name: 'Oppo Reno8', category: 'oppo', price: '459 €', icon: 'fa-mobile-alt' },
+        { id: 8, name: 'Oppo A78', category: 'oppo', price: '299 €', icon: 'fa-mobile-alt' },
+        { id: 9, name: 'Oppo Find N2', category: 'oppo', price: '1199 €', icon: 'fa-mobile-alt' },
+        // Samsung
+        { id: 10, name: 'Samsung S23', category: 'samsung', price: '899 €', icon: 'fa-android' },
+        { id: 11, name: 'Samsung S22', category: 'samsung', price: '749 €', icon: 'fa-android' },
+        { id: 12, name: 'Samsung A54', category: 'samsung', price: '399 €', icon: 'fa-android' },
+        { id: 13, name: 'Samsung Z Flip4', category: 'samsung', price: '999 €', icon: 'fa-android' },
+        // Infinix
+        { id: 14, name: 'Infinix Zero 20', category: 'infinix', price: '279 €', icon: 'fa-bolt' },
+        { id: 15, name: 'Infinix Note 12', category: 'infinix', price: '199 €', icon: 'fa-bolt' },
+        { id: 16, name: 'Infinix Hot 20', category: 'infinix', price: '159 €', icon: 'fa-bolt' },
+        { id: 17, name: 'Infinix Smart 7', category: 'infinix', price: '119 €', icon: 'fa-bolt' },
+        // Honor
+        { id: 18, name: 'Honor Magic 5', category: 'honor', price: '729 €', icon: 'fa-crown' },
+        { id: 19, name: 'Honor 90', category: 'honor', price: '499 €', icon: 'fa-crown' },
+        { id: 20, name: 'Honor X8', category: 'honor', price: '259 €', icon: 'fa-crown' },
+        { id: 21, name: 'Honor Pad 8', category: 'honor', price: '329 €', icon: 'fa-crown' },
+      ];
+
+      const grid = document.getElementById('productGrid');
+      const categoryButtons = document.querySelectorAll('.cat-btn');
+
+      // ----- GESTION DE LA PAGE DE CONNEXION -----
+      const loginOverlay = document.getElementById('loginOverlay');
+      const loginBtn = document.getElementById('loginBtn');
+      const loginClose = document.getElementById('loginClose');
+      const loginForm = document.getElementById('loginForm');
+      const phoneInput = document.getElementById('phoneInput');
+      const passwordInput = document.getElementById('passwordInput');
+
+      // Ouvrir la page de connexion
+      loginBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        loginOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        // Effacer les champs à l'ouverture
+        phoneInput.value = '';
+        passwordInput.value = '';
+      });
+
+      // Fermer la page de connexion (bouton X)
+      loginClose.addEventListener('click', function() {
+        loginOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+
+      // Fermer en cliquant sur l'overlay (fond)
+      loginOverlay.addEventListener('click', function(e) {
+        if (e.target === this) {
+          loginOverlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      // Fermer avec la touche Echap
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && loginOverlay.classList.contains('active')) {
+          loginOverlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+
+      // Gestion de la soumission du formulaire
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const phone = phoneInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!phone || !password) {
+          alert('⚠️ Veuillez remplir tous les champs.');
+          return;
+        }
+
+        // Vérification simple (numéro et mot de passe)
+        // Dans un vrai site, on enverrait les données au serveur
+        if (phone === '0612345678' && password === 'autophone') {
+          alert('✅ Connexion réussie ! Bienvenue sur votre compte AutoPhone.');
+          loginOverlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+          // Changer le texte du bouton "Compte" pour montrer qu'on est connecté
+          loginBtn.innerHTML = '<i class="fas fa-user-check"></i> Mon compte';
+          loginBtn.style.color = '#f0b429';
+        } else {
+          alert('❌ Numéro ou mot de passe incorrect.\n\n👉 Pour tester :\nNuméro : 0612345678\nMot de passe : autophone');
+        }
+      });
+
+      // Fonction pour afficher les produits selon la catégorie
+      function renderProducts(category) {
+        let filtered = [];
+        if (category === 'all') {
+          filtered = products;
+        } else {
+          filtered = products.filter(p => p.category === category);
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="no-product"><i class="fas fa-search" style="margin-right:10px;"></i>Aucun téléphone dans cette catégorie</div>`;
+          return;
+        }
+
+        let html = '';
+        filtered.forEach(p => {
+          let iconClass = p.icon || 'fa-mobile-alt';
+          if (p.category === 'iphone') iconClass = 'fab fa-apple';
+          else if (p.category === 'samsung') iconClass = 'fab fa-android';
+          else if (p.category === 'oppo') iconClass = 'fas fa-mobile-alt';
+          else if (p.category === 'infinix') iconClass = 'fas fa-bolt';
+          else if (p.category === 'honor') iconClass = 'fas fa-crown';
+
+          html += `
+            <div class="product-card" data-id="${p.id}">
+              <div class="product-icon"><i class="${iconClass}"></i></div>
+              <h3>${p.name}</h3>
+              <div class="model">${p.category.charAt(0).toUpperCase() + p.category.slice(1)}</div>
+              <div class="price">${p.price}</div>
+              <button class="btn-detail" data-id="${p.id}"><i class="fas fa-shopping-cart"></i> Voir détail</button>
+            </div>
+          `;
+        });
+        grid.innerHTML = html;
+
+        document.querySelectorAll('.btn-detail').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const card = this.closest('.product-card');
+            const name = card.querySelector('h3').innerText;
+            const price = card.querySelector('.price').innerText;
+            alert(`📱 ${name} · Prix : ${price}\nModèle disponible chez AutoPhone.`);
+          });
+        });
+      }
+
+      // Gestion des clics sur les boutons de catégorie
+      categoryButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          categoryButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          const cat = this.dataset.cat;
+          renderProducts(cat);
+        });
+      });
+
+      // Rendu initial : "all"
+      renderProducts('all');
+    })();
+  </script>
+</body>
+</html>
